@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Incidents</title>
+
+    <style>
+
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:Arial;
+            padding:30px;
+        }
+
+        h1{
+            margin-bottom:30px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th, td{
+            border:1px solid #475569;
+            padding:12px;
+            text-align:center;
+        }
+
+        th{
+            background:#1e293b;
+        }
+
+        tr:nth-child(even){
+            background:#111827;
+        }
+
+        .open{
+            color:orange;
+            font-weight:bold;
+        }
+
+        .resolved{
+            color:lightgreen;
+            font-weight:bold;
+        }
+
+        .closed{
+            color:red;
+            font-weight:bold;
+        }
+
+        .sla-good{
+            color:lightgreen;
+            font-weight:bold;
+        }
+
+        .sla-bad{
+            color:red;
+            font-weight:bold;
+        }
+
+        button{
+            border:none;
+            padding:8px 12px;
+            border-radius:5px;
+            cursor:pointer;
+            color:white;
+            font-weight:bold;
+        }
+
+        .resolve-btn{
+            background:green;
+        }
+
+        .close-btn{
+            background:red;
+            margin-left:5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Incident Management System</h1>
+
+    <table>
+
+        <tr>
+            <th>Incident ID</th>
+            <th>Issue</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>SLA Deadline</th>
+            <th>SLA Status</th>
+            <th>Created Time</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for incident in incidents %}
+
+        <tr>
+
+            <td>{{ incident.incident_id }}</td>
+
+            <td>{{ incident.issue }}</td>
+
+            <td>{{ incident.priority }}</td>
+
+            <!-- STATUS -->
+
+            <td>
+
+                {% if incident.status == "Open" %}
+
+                    <span class="open">
+                        {{ incident.status }}
+                    </span>
+
+                {% elif incident.status == "Resolved" %}
+
+                    <span class="resolved">
+                        {{ incident.status }}
+                    </span>
+
+                {% else %}
+
+                    <span class="closed">
+                        {{ incident.status }}
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <!-- SLA DEADLINE -->
+
+            <td>
+
+                {{ incident.sla_deadline }}
+
+            </td>
+
+            <!-- SLA STATUS -->
+
+            <td>
+
+                {% if incident.sla_status == "Breached" %}
+
+                    <span class="sla-bad">
+
+                        {{ incident.sla_status }}
+
+                    </span>
+
+                {% else %}
+
+                    <span class="sla-good">
+
+                        {{ incident.sla_status }}
+
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <!-- CREATED TIME -->
+
+            <td>
+
+                {{ incident.created_at }}
+
+            </td>
+
+            <!-- ACTION BUTTONS -->
+
+            <td>
+
+                <a href="/update-incident/{{ incident.id }}/Resolved">
+
+                    <button class="resolve-btn">
+
+                        Resolve
+
+                    </button>
+
+                </a>
+                {% if session['role'] == 'Admin' %}
+
+                <a href="/update-incident/{{ incident.id }}/Closed">
+
+                    <button class="close-btn">
+
+                        Close
+
+                    </button>
+
+                </a>
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>

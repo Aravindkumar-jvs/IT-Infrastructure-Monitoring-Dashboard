@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="refresh" content="5">
+
+    <title>Infrastructure Monitoring Dashboard</title>
+
+    <meta http-equiv="refresh" content="5">
+
+    <style>
+
+        body{
+            background-color:#0f172a;
+            color:white;
+            font-family:Arial;
+            padding:30px;
+        }
+
+        h1{
+            color:#38bdf8;
+        }
+
+        .container{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:20px;
+        }
+
+        .card{
+            background:#1e293b;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        .value{
+            font-size:30px;
+            margin-top:10px;
+            color:#22c55e;
+        }
+
+        .bar{
+            width:100%;
+            background:#334155;
+            border-radius:10px;
+            margin-top:10px;
+        }
+
+        .progress{
+            height:20px;
+            background:#38bdf8;
+            border-radius:10px;
+        }
+
+        table{
+            width:100%;
+            margin-top:30px;
+            border-collapse:collapse;
+        }
+
+        table, th, td{
+            border:1px solid #475569;
+        }
+
+        th, td{
+            padding:12px;
+            text-align:center;
+        }
+
+        th{
+            background:#1e293b;
+        }
+
+        .alert{
+            background:red;
+            padding:15px;
+            margin-bottom:20px;
+            border-radius:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>IT Infrastructure Monitoring Dashboard</h1>
+    <div style="margin-bottom:20px;">
+
+    <a href="/dashboard"
+       style="color:white;margin-right:20px;">
+       Dashboard
+    </a>
+
+    <a href="/export"
+       style="color:white;">
+       Export Logs
+    </a>
+
+    <a href="/incidents"
+    style="color:white;margin-left:20px;">
+   Incidents
+    </a>
+
+    
+
+</div>
+
+    <!-- ALERTS -->
+
+    {% for alert in data.alerts %}
+        <div class="alert">
+            {{ alert }}
+        </div>
+    {% endfor %}
+
+    <div class="container">
+
+        <!-- CPU -->
+
+        <div class="card">
+
+            <h2>CPU Usage</h2>
+
+            <div class="value">{{ data.cpu }}%</div>
+
+            <div class="bar">
+                <div class="progress"
+                     style="width:{{ data.cpu }}%">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RAM -->
+
+        <div class="card">
+
+            <h2>RAM Usage</h2>
+
+            <div class="value">{{ data.ram }}%</div>
+
+            <div class="bar">
+                <div class="progress"
+                     style="width:{{ data.ram }}%">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- DISK -->
+
+        <div class="card">
+
+            <h2>Disk Usage</h2>
+
+            <div class="value">{{ data.disk }}%</div>
+
+            <div class="bar">
+                <div class="progress"
+                     style="width:{{ data.disk }}%">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SYSTEM INFO -->
+
+    <div class="card" style="margin-top:30px;">
+
+        <h2>System Information</h2>
+
+        <p><b>Hostname:</b> {{ data.hostname }}</p>
+
+        <p><b>Operating System:</b> {{ data.os }}</p>
+
+        <p><b>Boot Time:</b> {{ data.boot_time }}</p>
+
+    </div>
+
+    <!-- LOG TABLE -->
+
+    <div class="card" style="margin-top:30px;">
+
+        <h2>Recent Monitoring Logs</h2>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>CPU</th>
+                <th>RAM</th>
+                <th>Disk</th>
+                <th>Time</th>
+            </tr>
+
+            {% for log in logs %}
+
+            <tr>
+
+                <td>{{ log.id }}</td>
+
+                <td>{{ log.cpu }}%</td>
+
+                <td>{{ log.ram }}%</td>
+
+                <td>{{ log.disk }}%</td>
+
+                <td>{{ log.created_at }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+    <div class="card" style="margin-top:30px;">
+
+        <h2>System Performance Analytics</h2>
+
+        <img src="{{ url_for('static', filename='charts/performance.png') }}"
+            width="100%">
+
+    </div>
+</body>
+
+</html>
