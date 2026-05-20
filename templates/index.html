@@ -172,11 +172,11 @@
 
         <h2>System Information</h2>
 
-        <p><b>Hostname:</b> {{ data.hostname }}</p>
+        <p><b>Hostname :</b> {{ data.hostname }}</p>
 
-        <p><b>Operating System:</b> {{ data.os }}</p>
+        <p><b>Operating System :</b> {{ data.os }}</p>
 
-        <p><b>Boot Time:</b> {{ data.boot_time }}</p>
+        <p><b>Last System Restart :</b> {{ data.boot_time }}</p>
 
     </div>
 
@@ -208,7 +208,7 @@
 
                 <td>{{ log.disk }}%</td>
 
-                <td>{{ log.created_at }}</td>
+                <td>{{ log.created_at.strftime('%d-%m-%Y %I:%M %p') }}</td>
 
             </tr>
 

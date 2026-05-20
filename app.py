@@ -116,7 +116,7 @@ class Incident(db.Model):
 
     created_at = db.Column(
         db.DateTime,
-        default=datetime.utcnow
+        default=datetime.now
     )
 # ---------------- USER TABLE ---------------- #
 
@@ -231,13 +231,15 @@ def get_system_data():
     disk_usage = disk.percent
 
     boot_time = time.strftime(
-        "%Y-%m-%d %H:%M:%S",
+        "%d-%m-%Y %I:%M %p",
         time.localtime(psutil.boot_time())
     )
 
-    hostname = socket.gethostname()
+    import platform
 
-    os_name = platform.system()
+    hostname = platform.node()
+
+    os_name = platform.platform()
 
     # SAVE LOG TO DATABASE
     log = SystemLog(
@@ -253,28 +255,22 @@ def get_system_data():
     alerts = []
     
     if cpu_usage > 80:
-
         alerts.append("High CPU Usage!")
-
-    create_incident(
+        create_incident(
         "High CPU Usage",
         "High"
     )
 
     if ram_usage > 80:
-
-     alerts.append("High RAM Usage!")
-
-    create_incident(
+        alerts.append("High RAM Usage!")
+        create_incident(
         "High RAM Usage",
         "High"
     )
 
     if disk_usage > 90:
-
-     alerts.append("Disk Almost Full!")
-
-    create_incident(
+        alerts.append("Disk Almost Full!")
+        create_incident(
         "Disk Almost Full",
         "Critical"
     )
@@ -457,6 +453,8 @@ def dashboard():
         logs=logs
     )
     
+from flask import send_file
+
 @app.route('/export')
 
 def export_logs():
@@ -468,17 +466,30 @@ def export_logs():
     for log in logs:
 
         data.append({
+
             "CPU": log.cpu,
+
             "RAM": log.ram,
+
             "Disk": log.disk,
-            "Time": log.created_at
+
+            "Time": log.created_at.strftime(
+                '%d-%m-%Y %I:%M %p'
+            )
         })
 
     df = pd.DataFrame(data)
 
-    df.to_csv("system_logs.csv", index=False)
+    file_path = "system_logs.csv"
 
-    return "Logs Exported Successfully!"
+    df.to_csv(file_path, index=False)
+
+    return send_file(
+
+        file_path,
+
+        as_attachment=True
+    )
 
 # ---------------- INCIDENT PAGE ---------------- #
 

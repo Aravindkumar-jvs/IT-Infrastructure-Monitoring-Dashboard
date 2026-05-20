@@ -142,7 +142,7 @@
 
             <td>
 
-                {{ incident.sla_deadline }}
+                {{ incident.sla_deadline.strftime('%d-%m-%Y %I:%M %p') }}
 
             </td>
 
@@ -174,7 +174,7 @@
 
             <td>
 
-                {{ incident.created_at }}
+                {{ incident.created_at.strftime('%d-%m-%Y %I:%M %p') }}
 
             </td>
 
